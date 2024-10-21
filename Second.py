@@ -2,51 +2,66 @@ import random
 import matplotlib.pyplot as plt
 import numpy as np
 
-def main():
+def infection_simulation():
+    # Initialize variables
     history = {}
     rows, cols = 32, 32
-    total = rows * cols
+    total_cells = rows * cols
     infected = 1
-    probability_of_infection = 0.25
+    infection_prob = 0.25
 
     timestep = 1
-
     network = np.zeros((rows, cols), dtype=int)
-    initial_infected = (random.randint(0, rows-1), random.randint(0, cols-1))
+
+    # Select a random initial infected cell
+    initial_infected = (random.randint(0, rows - 1), random.randint(0, cols - 1))
     network[initial_infected] = 1
+    history[timestep] = infected
 
-    history.update({timestep: infected})
+    # Set up the figure for plotting
+    fig, (ax_grid, ax_graph) = plt.subplots(2, 1, figsize=(12, 8))
+    fig.suptitle('Infection Spread Simulation', fontsize=16)
 
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12, 8))
-    im = ax1.imshow(network, cmap='binary', interpolation='nearest')
-    line, = ax2.plot([], [], 'r-')
-    ax2.set_xlim(0, 100)  # Adjust as needed
-    ax2.set_ylim(0, total)
-    ax2.set_xlabel('Time')
-    ax2.set_ylabel('Infected')
-    ax2.set_title(f'Infected vs Time with probability: {probability_of_infection * 100}%')
+    # Visualize the grid
+    im = ax_grid.imshow(network, cmap='binary', interpolation='nearest')
+    ax_grid.set_title("Infection Grid")
+
+    # Set up the graph for tracking infected over time
+    line, = ax_graph.plot([], [], 'r-')
+    ax_graph.set_xlim(0, 100)  # Initial limit, will update dynamically
+    ax_graph.set_ylim(0, total_cells)
+    ax_graph.set_xlabel('Time (Timesteps)')
+    ax_graph.set_ylabel('Infected Count')
+    ax_graph.set_title(f'Infected Count over Time (Infection Probability: {infection_prob * 100}%)')
 
     plt.tight_layout()
 
-    while infected < total:
-        for _ in range(infected):
-            r, c = random.randint(0, rows-1), random.randint(0, cols-1)
+    # Start the simulation
+    while infected < total_cells:
+        # Stop if the plot window is closed
+        if not plt.fignum_exists(fig.number):
+            print("Plot window closed. Simulation stopped.")
+            break
 
-            if random.random() < probability_of_infection and network[r, c] == 0:
+        # Infect new cells based on the infection probability
+        for _ in range(infected):
+            r, c = random.randint(0, rows - 1), random.randint(0, cols - 1)
+            if random.random() < infection_prob and network[r, c] == 0:
                 network[r, c] = 1
                 infected += 1
-        
-        timestep += 1
-        history.update({timestep: infected})
 
-        # Update the plot
+        # Update timestep and history
+        timestep += 1
+        history[timestep] = infected
+
+        # Update the plot visuals
         im.set_array(network)
         line.set_data(list(history.keys()), list(history.values()))
-        ax2.set_xlim(0, timestep)
-        plt.suptitle(f'Infection Simulation - Timestep: {timestep}')
-        
-        plt.pause(0.1)  # Pause to allow for animation
+        ax_graph.set_xlim(0, timestep)
+        fig.suptitle(f'Infection Spread Simulation - Timestep: {timestep}', fontsize=16)
+
+        plt.pause(0.1)
 
     plt.show()
 
-main()
+infection_simulation()
