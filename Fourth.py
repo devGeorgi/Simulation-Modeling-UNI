@@ -1,1 +1,1 @@
-#Its the continuation of Second.py
+#Its a continuation of the Second.py
