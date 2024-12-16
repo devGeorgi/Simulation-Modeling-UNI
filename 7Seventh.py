@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 
-def fracture_simulation(rows=10, cols=10, breaking_point=4, delay=0, forceadd=0.001):
+def fracture_simulation(rows=10, cols=10, breaking_point=4, delay=0, forceadd=0.01):
     total_cells = rows * cols
     timestep = 1
     broken_frequency = {}  # Dictionary to track frequency of broken cell counts
@@ -34,7 +34,7 @@ def fracture_simulation(rows=10, cols=10, breaking_point=4, delay=0, forceadd=0.
     ax2.set_title('Energy Levels Visualization')
 
     try:
-        while True:
+        while timestep <= 1000:  # Stop after 1000 timesteps
             if not plt.fignum_exists(fig.number):
                 break
 
