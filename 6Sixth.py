@@ -1,13 +1,12 @@
 import random
 import matplotlib.pyplot as plt
 
-def simulate_transmission(amount, output_file=None):
+def simulate_transmission(amount):
     """
     Simulates the transmission of information in a sensor network.
 
     Parameters:
     - amount (int): Total number of cells in the network.
-    - output_file (str): Optional. File to save the results (timestep, alpha).
 
     Returns:
     - history (dict): Dictionary of timestep to normalized informed count (alpha).
@@ -24,12 +23,6 @@ def simulate_transmission(amount, output_file=None):
     # Record the initial state
     history[timestep] = informed_cells / amount
 
-    # Open file for output if specified
-    file = open(output_file, "w") if output_file else None
-    if file:
-        file.write("Timestep,Alpha\n")
-        file.write(f"{timestep},{history[timestep]:.4f}\n")
-
     # Simulate the spread of information
     while informed_cells < amount:
         timestep += 1
@@ -42,14 +35,6 @@ def simulate_transmission(amount, output_file=None):
         # Update history
         history[timestep] = informed_cells / amount
 
-        # Save to file if output is enabled
-        if file:
-            file.write(f"{timestep},{history[timestep]:.4f}\n")
-
-    # Close the file if it was opened
-    if file:
-        file.close()
-
     return history
 
 # Different cell amounts to simulate
@@ -59,8 +44,8 @@ colors = ['b', 'g', 'r', 'c', 'purple']
 plt.figure(figsize=(12, 8))
 
 for i, amount in enumerate(amounts):
-    # Run the simulation and optionally save results to a file
-    history = simulate_transmission(amount, output_file=f"simulation_N{amount}.csv")
+    # Run the simulation
+    history = simulate_transmission(amount)
     timesteps = list(history.keys())
     normalized_informed = list(history.values())
     
