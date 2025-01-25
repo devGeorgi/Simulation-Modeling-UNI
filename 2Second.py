@@ -2,15 +2,15 @@ import random
 import matplotlib.pyplot as plt
 import numpy as np
 
-def infection_simulation(infection_prob, rows=32, cols=32):
+def infection_simulation(infection_prob, nodes=1000):
     # Initialize variables
-    total_cells = rows * cols
+    total_cells = nodes
     infected = 1
     timestep = 1
-    network = np.zeros((rows, cols), dtype=int)
+    network = np.zeros(nodes, dtype=int)
 
     # Select a random initial infected cell
-    initial_infected = (random.randint(0, rows - 1), random.randint(0, cols - 1))
+    initial_infected = random.randint(0, nodes - 1)
     network[initial_infected] = 1
 
     # History of infected count over time for this probability
@@ -20,9 +20,9 @@ def infection_simulation(infection_prob, rows=32, cols=32):
     while infected < total_cells:
         # Infect new cells based on the infection probability
         for _ in range(infected):
-            r, c = random.randint(0, rows - 1), random.randint(0, cols - 1)
-            if random.random() < infection_prob and network[r, c] == 0:
-                network[r, c] = 1
+            target = random.randint(0, nodes - 1)
+            if random.random() < infection_prob and network[target] == 0:
+                network[target] = 1
                 infected += 1
 
         # Update timestep and history
