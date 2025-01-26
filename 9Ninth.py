@@ -14,12 +14,28 @@ def landslide_simulation(rows=32, cols=32, cluster_size=100, increment=0.01, max
     # Initialize the grid with random values between 0 and max_value
     grid = np.random.uniform(0, max_value, (rows, cols))
 
-    # Randomly select a connected cluster of cells that touches the edges
-    start_row = np.random.choice([0, rows - int(np.sqrt(cluster_size))])
-    start_col = np.random.choice([0, cols - int(np.sqrt(cluster_size))])
+    # Determine cluster size dimensions
+    cluster_length = int(np.sqrt(cluster_size))
 
-    cluster = [(r, c) for r in range(start_row, start_row + int(np.sqrt(cluster_size)))
-               for c in range(start_col, start_col + int(np.sqrt(cluster_size)))]
+    # Randomly choose a side (top, bottom, left, right)
+    side = np.random.choice(['top', 'bottom', 'left', 'right'])
+
+    if side == 'top':
+        start_row = 0
+        start_col = np.random.randint(0, cols - cluster_length)
+    elif side == 'bottom':
+        start_row = rows - cluster_length
+        start_col = np.random.randint(0, cols - cluster_length)
+    elif side == 'left':
+        start_row = np.random.randint(0, rows - cluster_length)
+        start_col = 0
+    elif side == 'right':
+        start_row = np.random.randint(0, rows - cluster_length)
+        start_col = cols - cluster_length
+
+    # Generate cluster coordinates
+    cluster = [(r, c) for r in range(start_row, start_row + cluster_length)
+               for c in range(start_col, start_col + cluster_length)]
 
     # Visualization setup
     plt.ion()
